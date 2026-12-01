@@ -10,6 +10,8 @@ A household recipe management Progressive Web App (PWA) built with Next.js 16, R
 
 Built as an installable Progressive Web App with an offline-capable service worker, the application connects to a Supabase PostgreSQL database protected by Row-Level Security (RLS) policies that isolate shared household data.
 
+The [live landing page](https://recepti-rho.vercel.app/) is public. The cookbook requires an allowlisted Google account. The application checks household membership on the server, and PostgreSQL policies enforce it at the data layer.
+
 ## Features
 
 - **Pantry Ingredient Matching**: Evaluates available pantry items and dynamically ranks recipes by ingredient availability, highlighting missing ingredients.
@@ -17,13 +19,14 @@ Built as an installable Progressive Web App with an offline-capable service work
 - **Automated Shopping Lists**: Generates consolidated grocery lists directly from missing recipe ingredients.
 - **Household Multi-User Access**: Family sharing governed by Supabase Auth and Row-Level Security (`OWNER_EMAILS` allowlist).
 - **Progressive Web App (PWA)**: Installable on mobile and desktop with offline caching powered by a service worker (`public/sw.js`).
+- **Appearance**: 7 theme choices including light, dark, pink, pink dark, blue, blue dark, and the system setting.
 - **Image Optimization**: Recipe photo processing and WebP conversion using Sharp.
 - **Quality Assurance**: Unit and component tests with Vitest, database connectivity tests, and Playwright end-to-end flows.
 
 ## Screenshots
 
-| Application Showcase Banner |
-|:---:|
+|                   Application Showcase Banner                   |
+| :-------------------------------------------------------------: |
 | ![Nana's Recipes Hero](./public/images/nanas-recipes-hero.webp) |
 
 ## Tech Stack
@@ -63,34 +66,41 @@ recepti/
 
 ### Prerequisites
 
-- Node.js 20+
-- pnpm (recommended) or npm
+- Node.js 22.x
+- pnpm 11.14.0
 - Supabase Project (Cloud or Local CLI)
+
+For a containerized build and local preview, see [Docker](DOCKER.md).
 
 ### Quickstart
 
 1. **Clone the repository:**
+
    ```bash
    git clone https://github.com/flegardev/recepti.git
    cd recepti
    ```
 
 2. **Install dependencies:**
+
    ```bash
    pnpm install
    ```
 
 3. **Configure environment variables:**
+
    ```bash
    cp .env.example .env.local
    ```
 
 4. **Run database seed script (Optional):**
+
    ```bash
    pnpm db:seed
    ```
 
 5. **Start the local development server:**
+
    ```bash
    pnpm dev
    ```
@@ -116,22 +126,23 @@ E2E_TEST_MODE=0
 
 ## Available Scripts
 
-| Command | Description |
-|---|---|
-| `pnpm dev` | Starts Next.js development server on port 3000 |
-| `pnpm build` | Compiles and optimizes production build |
-| `pnpm start` | Starts production server |
-| `pnpm test` | Runs unit and component test suites via Vitest |
-| `pnpm test:e2e` | Executes Playwright end-to-end tests |
-| `pnpm test:db` | Runs database connectivity and schema integrity tests |
-| `pnpm db:seed` | Seeds Supabase with starter family recipes |
+| Command          | Description                                            |
+| ---------------- | ------------------------------------------------------ |
+| `pnpm dev`       | Starts Next.js development server on port 3000         |
+| `pnpm build`     | Compiles and optimizes production build                |
+| `pnpm start`     | Starts production server                               |
+| `pnpm test`      | Runs unit and component test suites via Vitest         |
+| `pnpm test:e2e`  | Executes Playwright end-to-end tests                   |
+| `pnpm test:db`   | Runs database connectivity and schema integrity tests  |
+| `pnpm db:seed`   | Seeds Supabase with starter family recipes             |
 | `pnpm typecheck` | Generates Next.js types and runs strict `tsc --noEmit` |
-| `pnpm lint` | Validates codebase with ESLint |
-| `pnpm format` | Formats all files with Prettier |
+| `pnpm lint`      | Validates codebase with ESLint                         |
+| `pnpm format`    | Formats all files with Prettier                        |
 
 ## Database & Security
 
 Nana's Recipes uses Supabase PostgreSQL:
+
 - **Supabase Row-Level Security (RLS)** is applied across `recipes`, `ingredients`, `pantry_items`, and `shopping_list`.
 - Authenticated users can only read and mutate rows belonging to verified accounts in `OWNER_EMAILS`.
 
