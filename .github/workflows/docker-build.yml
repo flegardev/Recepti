@@ -32,4 +32,4 @@ jobs:
         run: |
           docker run --detach --rm --name app-check --publish 127.0.0.1:3000:3000 app-check
           trap 'docker logs app-check || true; docker rm -f app-check || true' EXIT
-          curl --fail --silent --show-error --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:3000/ > /dev/null
+          curl --fail --silent --show-error --max-time 5 --retry 20 --retry-all-errors --retry-delay 2 http://127.0.0.1:3000/ > /dev/null
