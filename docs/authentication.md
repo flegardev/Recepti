@@ -57,7 +57,7 @@ back to `/dashboard`.
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-publishable-or-anon-client-key
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_replace-with-your-public-key
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 OWNER_EMAILS=owner@example.com,second-owner@example.com
 ```
@@ -286,7 +286,8 @@ safeguard. The test path does not alter production Google OAuth or RLS.
   browser variables or Git.
 - Keep Email, phone, and anonymous authentication disabled; Google is Nana's Recipes'
   only supported identity provider.
-- Use only the Supabase publishable/anon client key in
+- Use the Supabase publishable key in `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+  Existing deployments can use a legacy anon key in
   `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 - Do not add a service-role key for ordinary CRUD, seeding, or deployment.
 - Keep `private.configure_owner_emails(...)` aligned with `OWNER_EMAILS`.

@@ -10,6 +10,8 @@ A household recipe management Progressive Web App (PWA) built with Next.js 16, R
 
 Built as an installable Progressive Web App with an offline-capable service worker, the application connects to a Supabase PostgreSQL database protected by Row-Level Security (RLS) policies that isolate shared household data.
 
+The [live landing page](https://recepti-rho.vercel.app/) is public. The cookbook requires an allowlisted Google account. The application checks household membership on the server, and PostgreSQL policies enforce it at the data layer.
+
 ## Features
 
 - **Pantry Ingredient Matching**: Evaluates available pantry items and dynamically ranks recipes by ingredient availability, highlighting missing ingredients.
@@ -17,9 +19,9 @@ Built as an installable Progressive Web App with an offline-capable service work
 - **Automated Shopping Lists**: Generates consolidated grocery lists directly from missing recipe ingredients.
 - **Household Multi-User Access**: Family sharing governed by Supabase Auth and Row-Level Security (`OWNER_EMAILS` allowlist).
 - **Progressive Web App (PWA)**: Installable on mobile and desktop with offline caching powered by a service worker (`public/sw.js`).
+- **Appearance**: 7 theme choices including light, dark, pink, pink dark, blue, blue dark, and the system setting.
 - **Image Optimization**: Recipe photo processing and WebP conversion using Sharp.
 - **Quality Assurance**: Unit and component tests with Vitest, database connectivity tests, and Playwright end-to-end flows.
-- **Appearance**: 7 theme choices: light, dark, pink, pink-dark, blue, blue-dark, and system.
 
 ## Screenshots
 
@@ -65,8 +67,10 @@ recepti/
 ### Prerequisites
 
 - Node.js 22.x
-- pnpm 11.14.0 (use the committed lockfile)
+- pnpm 11.14.0
 - Supabase Project (Cloud or Local CLI)
+
+For a containerized build and local preview, see [Docker](DOCKER.md).
 
 ### Quickstart
 
@@ -110,7 +114,7 @@ Configure environment variables in `.env.local`:
 ```env
 # Supabase Public Keys (Client-Safe)
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_public_key
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_replace-with-your-public-key
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
 # Household Membership Allowlist (Server-Only)
@@ -146,25 +150,3 @@ Nana's Recipes uses Supabase PostgreSQL:
 
 Copyright (c) 2026 Tini Flegar. All rights reserved.
 Published for portfolio review and technical demonstration.
-
-## Verified maintenance status — 2026-10-13
-
-The browser, server client, and session proxy prefer
-`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; `NEXT_PUBLIC_SUPABASE_ANON_KEY` remains a
-legacy fallback. Secret keys and service-role JWTs are rejected by public
-environment validation. Keep privileged credentials out of every `NEXT_PUBLIC_*`
-variable.
-
-Next.js and sharp have been updated, alongside patched transitive dependencies.
-The production dependency audit has no reported findings. The complete audit
-still reports the development-only `braces` advisory
-[GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm).
-GitHub's advisory lists no patched version. The earlier audit metadata suggested
-3.0.4, but that version was not published in npm when checked. The full CI audit
-remains a release gate; do not force a
-framework downgrade or silently suppress it.
-
-The public sample at `/preview` is separate from private household persistence.
-The connected Supabase project was inactive during the audit. Local mocked
-authentication tests do not verify live Google OAuth, storage, or RLS. Restore
-and inspect the existing project and its backups before approving migrations.

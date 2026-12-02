@@ -64,8 +64,6 @@ jobs:
       - name: Production build
         run: pnpm build
 
-      # Keep the complete security gate. A currently unpublished braces patch
-      # remains a release blocker; run functional checks before surfacing it.
       - name: Audit full dependency graph
         run: pnpm audit --audit-level high
 

@@ -1,31 +1,25 @@
 import { z } from "zod";
 
-const publicEnvironmentSchema = z.object({
-  NEXT_PUBLIC_SUPABASE_URL: z.url(),
-  NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(20).refine(isPublicSupabaseKey),
-});
-
 function isPublicSupabaseKey(key: string): boolean {
-  if (key.startsWith("sb_secret_")) return false;
-  if (key.startsWith("eyJ")) {
-    try {
-      const payload = JSON.parse(
-        atob(key.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
-      );
-      return payload.role === "anon";
-    } catch {
-      return false;
-    }
+  if (/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) return true;
+
+  if (!/^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(key)) {
+    return false;
   }
-  return true;
+  try {
+    const payload = JSON.parse(
+      atob(key.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
+    );
+    return payload?.role === "anon";
+  } catch {
+    return false;
+  }
 }
 
-function publicSupabaseKey(): string | undefined {
-  return (
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  );
-}
+const publicEnvironmentSchema = z.object({
+  url: z.httpUrl(),
+  key: z.string().min(20).refine(isPublicSupabaseKey),
+});
 
 const ownerEmailSchema = z
   .string()
@@ -48,18 +42,21 @@ const siteUrlSchema = z.url().refine((value) => {
 
 export type PublicEnvironment = z.infer<typeof publicEnvironmentSchema>;
 
-export function hasSupabaseEnvironment(): boolean {
+function parsePublicEnvironment() {
   return publicEnvironmentSchema.safeParse({
-    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
-    NEXT_PUBLIC_SUPABASE_ANON_KEY: publicSupabaseKey(),
-  }).success;
+    url: process.env.NEXT_PUBLIC_SUPABASE_URL?.trim(),
+    key:
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() ||
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim(),
+  });
+}
+
+export function hasSupabaseEnvironment(): boolean {
+  return parsePublicEnvironment().success;
 }
 
 export function getPublicEnvironment(): PublicEnvironment {
-  const parsed = publicEnvironmentSchema.safeParse({
-    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
-    NEXT_PUBLIC_SUPABASE_ANON_KEY: publicSupabaseKey(),
-  });
+  const parsed = parsePublicEnvironment();
 
   if (!parsed.success) {
     throw new Error(

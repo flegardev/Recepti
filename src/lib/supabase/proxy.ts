@@ -17,8 +17,8 @@ export async function refreshSession(
   const environment = getPublicEnvironment();
 
   const client = createServerClient<Database>(
-    environment.NEXT_PUBLIC_SUPABASE_URL,
-    environment.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+    environment.url,
+    environment.key,
     {
       cookies: {
         getAll: () => request.cookies.getAll(),

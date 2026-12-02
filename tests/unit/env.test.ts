@@ -8,6 +8,9 @@ import {
   parseOwnerEmails,
 } from "@/lib/env";
 
+const legacyAnonKey =
+  "eyJhbGciOiJIUzI1NiJ9." + btoa(JSON.stringify({ role: "anon" })) + ".test";
+
 afterEach(() => {
   vi.unstubAllEnvs();
 });
@@ -57,33 +60,32 @@ describe("environment validation", () => {
 
   it("prefers a publishable key and supports legacy anon configuration", () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co");
-    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "legacy-public-anon-test-key");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", legacyAnonKey);
     vi.stubEnv(
       "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
       "sb_publishable_example_public_test",
     );
     expect(hasSupabaseEnvironment()).toBe(true);
-    expect(getPublicEnvironment().NEXT_PUBLIC_SUPABASE_ANON_KEY).toBe(
+    expect(getPublicEnvironment().key).toBe(
       "sb_publishable_example_public_test",
     );
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", undefined);
     expect(hasSupabaseEnvironment()).toBe(true);
-    expect(getPublicEnvironment().NEXT_PUBLIC_SUPABASE_ANON_KEY).toBe(
+    expect(getPublicEnvironment().key).toBe(
       "sb_publishable_example_public_test",
     );
-    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "legacy-public-anon-test-key");
-    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", undefined);
-    expect(getPublicEnvironment().NEXT_PUBLIC_SUPABASE_ANON_KEY).toBe(
-      "legacy-public-anon-test-key",
-    );
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", legacyAnonKey);
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", " ");
+    expect(getPublicEnvironment().key).toBe(legacyAnonKey);
   });
 
   it.each([
     "sb_secret_example_test_private",
+    "malformed-public-key-placeholder",
     "eyJhbGciOiJIUzI1NiJ9." +
       btoa(JSON.stringify({ role: "service_role" })) +
       ".test",
-  ])("rejects privileged public configuration without revealing it", (key) => {
+  ])("rejects invalid public configuration without revealing it", (key) => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", key);
     expect(hasSupabaseEnvironment()).toBe(false);

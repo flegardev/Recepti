@@ -1,0 +1,35 @@
+name: Docker build
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - docker/**
+      - .github/workflows/docker-build.yml
+  push:
+    branches:
+      - codex/docker-support
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - docker/**
+      - .github/workflows/docker-build.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build with Docker
+        run: docker build --tag app-check .
+      - name: Check that the app responds
+        run: |
+          docker run --detach --rm --name app-check --publish 127.0.0.1:3000:3000 app-check
+          trap 'docker logs app-check || true; docker rm -f app-check || true' EXIT
+          curl --fail --silent --show-error --max-time 5 --retry 20 --retry-all-errors --retry-delay 2 http://127.0.0.1:3000/ > /dev/null

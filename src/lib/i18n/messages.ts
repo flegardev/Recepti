@@ -172,8 +172,8 @@ export const slMessages: Record<string, string> = {
     "Shranite najljubše recepte, imejte pregled nad shrambo in poiščite večerjo brez običajnega ugibanja.",
   "Continue with Google": "Nadaljuj z Googlom",
   "Finish Google sign-in setup": "Dokončajte nastavitev prijave z Googlom",
-  "This copy has no Supabase connection yet. Add NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, and OWNER_EMAILS in .env.local, then enable Google in Supabase Auth.":
-    "Ta različica še nima povezave s Supabase. V datoteko .env.local dodajte NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY in OWNER_EMAILS, nato v Supabase Auth omogočite Google.",
+  "This copy has no Supabase connection yet. Add NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, and OWNER_EMAILS in .env.local, then enable Google in Supabase Auth.":
+    "Ta različica še nima povezave s Supabase. V datoteko .env.local dodajte NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in OWNER_EMAILS, nato v Supabase Auth omogočite Google.",
   "Fresh herb pasta beside a mint ceramic bowl, basil, and a recipe notebook":
     "Testenine s svežimi zelišči ob metini skledi, baziliki in zvezku z recepti",
   "Abstract open cookbook with botanical and ingredient shapes":
