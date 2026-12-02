@@ -114,7 +114,7 @@ Configure environment variables in `.env.local`:
 ```env
 # Supabase Public Keys (Client-Safe)
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_replace-with-your-public-key
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
 # Household Membership Allowlist (Server-Only)

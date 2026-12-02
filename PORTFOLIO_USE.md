@@ -1,4 +1,4 @@
-﻿# Portfolio Source Code & Rights Notice
+# Portfolio Source Code & Rights Notice
 
 Copyright © 2026 Tini Flegar. All rights reserved.
 

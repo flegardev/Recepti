@@ -6,7 +6,9 @@ export function safeInternalPath(
   if (!value.startsWith("/") || value.startsWith("//") || value.includes("\\"))
     return fallback;
   try {
-    const url = new URL(value, "https://nanas-recipes.local");
+    const origin = "https://nanas-recipes.local";
+    const url = new URL(value, origin);
+    if (url.origin !== origin || url.pathname.startsWith("//")) return fallback;
     return `${url.pathname}${url.search}${url.hash}`;
   } catch {
     return fallback;
