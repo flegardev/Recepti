@@ -1,4 +1,14 @@
-# Nana's Recipes (Recepti) -- Private Household Cookbook PWA
+# Nana’s Recipes
+
+A Next.js household cookbook with pantry matching, recipe scaling and a public sample kitchen.
+
+[Public sample kitchen](https://recepti-rho.vercel.app/preview) · [Engineering case study](https://flegardev-portfolio.vercel.app/work/recepti) · [FlegarDev portfolio](https://flegardev-portfolio.vercel.app/)
+
+## Project status
+
+The preview runs on sample recipes and temporary browser state. The signed-in app uses Supabase Auth and PostgreSQL access rules. Use the repository’s database suite with a disposable Supabase instance to check cross-household permissions.
+
+Source entry points are organized in `src`, `tests`, `supabase`. See [security reporting](SECURITY.md) for sensitive findings.
 
 A household recipe management Progressive Web App (PWA) built with Next.js 16, React 19, TypeScript, Tailwind CSS, and Supabase PostgreSQL, featuring pantry ingredient matching and Row-Level Security (RLS).
 
