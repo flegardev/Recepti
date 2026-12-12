@@ -1,8 +1,8 @@
 ---
 name: Bug report
 about: Report reproducible behavior
-title: ''
-labels: ''
+title: ""
+labels: ""
 ---
 
 ## Environment
