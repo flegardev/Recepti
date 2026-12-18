@@ -1,0 +1,815 @@
+[
+  {
+    "id": "hrenovke-v-kvasenem-testu",
+    "slug": "hrenovke-v-kvasenem-testu",
+    "title": "Hrenovke v kvašenem testu",
+    "category": "Slano pecivo",
+    "cookMinutes": 20,
+    "restMinutes": 90,
+    "yield": "8 hrenovk",
+    "ingredients": [
+      {
+        "name": "Testo",
+        "items": [
+          "350 g gladke moke",
+          "0,5 vrečke suhega kvasa",
+          "130 g navadnega jogurta",
+          "100 ml mleka",
+          "3 žlice olja",
+          "1 žlička soli",
+          "8 hrenovk"
+        ]
+      },
+      {
+        "name": "Premaz",
+        "items": [
+          "1 jajce",
+          "5 žlic mleka",
+          "Sol",
+          "Sezam za posip"
+        ]
+      }
+    ],
+    "steps": [
+      "Testo omesimo in ga damo počivat za 1 uro.",
+      "Testo narežemo na 8 enakih delov. Razvaljamo jih v pravokotnike: višina je enaka dolžini hrenovke, dolžina pravokotnika pa je 1,5-kratnik dolžine hrenovke.",
+      "Na koncu pravokotnika naredimo zareze (približno 4 cm). Na nasprotnem koncu pričnemo z zavijanjem kuhane hrenovke. Zavijemo jo proti zarezam in jih na koncu rahlo razporedimo.",
+      "Pokrite pustimo stati še 30 minut.",
+      "Pred peko jih premažemo z zmešanim premazom in potresemo s sezamom.",
+      "Pečemo 20 minut pri 200 °C."
+    ]
+  },
+  {
+    "id": "piscanec-v-smetanski-omaki",
+    "slug": "piscanec-v-smetanski-omaki",
+    "title": "Piščanec v smetanski omaki",
+    "category": "Glavne jedi",
+    "ingredients": [
+      {
+        "name": "Marinada",
+        "items": [
+          "500 g piščančjih prsi",
+          "3 žlice olja",
+          "1 žlica soka limone",
+          "1 žlica sojine omake",
+          "Sol, poper, vegeta, česen v prahu, čebula v prahu, origano"
+        ]
+      },
+      {
+        "name": "Omaka",
+        "items": [
+          "1 nasekljana čebula + korenje",
+          "500 ml jušne osnove",
+          "1 jušna kocka",
+          "250 ml smetane za kuhanje",
+          "1 žlica moke + 2 žlici vode (gostitev)"
+        ]
+      },
+      {
+        "name": "Priloga",
+        "items": [
+          "Testenine"
+        ]
+      }
+    ],
+    "steps": [
+      "Piščanca začinimo. Na hitro ga prepečemo in odstavimo na krožnik.",
+      "Na maščobi prepražimo zelenjavo. Zalijemo z jušno osnovo in dodamo še jušno kocko.",
+      "Dodamo mešanico moke in vode. Smetano dolivamo počasi in ves čas mešamo.",
+      "Dodamo piščanca le za minuto ali dve in omako prelijemo na testenine."
+    ],
+    "reviewNotes": [
+      "Količina korenja in testenin v zvezku ni navedena."
+    ]
+  },
+  {
+    "id": "bozicni-medenjaki",
+    "slug": "bozicni-medenjaki",
+    "title": "Božični medenjaki",
+    "category": "Piškoti",
+    "cookMinutes": 12,
+    "ingredients": [
+      {
+        "name": "Testo",
+        "items": [
+          "80 g masla",
+          "160 g sladkorja v prahu",
+          "2 jajci",
+          "3 žlice medu",
+          "400 g gladke moke",
+          "2 žlički kakava",
+          "1 žlička sode",
+          "2 žlički mešanice za medenjake"
+        ]
+      },
+      {
+        "name": "Royal icing",
+        "items": [
+          "200 g sladkorja v prahu",
+          "1 beljak (stepen)",
+          "Barve",
+          "Limonin sok"
+        ]
+      }
+    ],
+    "steps": [
+      "Zmiksamo maslo in sladkor.",
+      "Dodamo jajci in med ter ponovno stepamo.",
+      "Moki dodamo kakav, sodo in mešanico za medenjake. Združimo sestavine in pregnetemo.",
+      "Testo v foliji damo v hladilnik.",
+      "Pečemo 12 minut pri 180 °C v ogreti pečici."
+    ],
+    "reviewNotes": [
+      "Čas hlajenja testa in postopek priprave royal icinga nista navedena."
+    ]
+  },
+  {
+    "id": "kakavov-tiramisu",
+    "slug": "kakavov-tiramisu",
+    "title": "Kakavov tiramisu",
+    "category": "Sladice brez peke",
+    "ingredients": [
+      {
+        "name": "Sestavine",
+        "items": [
+          "200 g piškotov (savoiardi)",
+          "3 jajca",
+          "100 g sladkorja v prahu",
+          "500 g mascarponeja",
+          "2 žlički vanilijeve arome",
+          "Sladkan kakav (Benko)",
+          "Mleko za kakav"
+        ]
+      }
+    ],
+    "steps": [
+      "V dve skledi ločimo beljake in rumenjake. Beljake stepemo v čvrst sneg.",
+      "Rumenjakom dodamo sladkor in jih penasto umešamo.",
+      "V rumenjake nato vmešamo mascarpone in še beljakov sneg. Dodamo vanilijevo aromo.",
+      "Piškote namakamo v nekoliko pogret kakav, zmešan z mlekom, in jih polagamo na dno posode.",
+      "Čez piškote premažemo polovico kreme. Postopek ponovimo.",
+      "Nazadnje sladico posujemo s kakavom in jo za več ur postavimo v hladilnik."
+    ],
+    "notes": [
+      "Primerno za stekleno posodo 20 × 30 cm."
+    ],
+    "reviewNotes": [
+      "Količina mleka in natančen čas hlajenja nista navedena."
+    ]
+  },
+  {
+    "id": "korenckova-torta",
+    "slug": "korenckova-torta",
+    "title": "Korenčkova torta",
+    "category": "Torte in pecivo",
+    "cookMinutes": 40,
+    "ingredients": [
+      {
+        "name": "Biskvit",
+        "items": [
+          "4 jajca",
+          "320 ml jabolčne kaše",
+          "240 g rjavega sladkorja",
+          "400 g naribanega korenja",
+          "200 g moke",
+          "100 g mletih mandljev ali orehov",
+          "1 žlička sode bikarbone",
+          "1 žlička cimeta"
+        ]
+      },
+      {
+        "name": "Nadev",
+        "items": [
+          "200 g kremnega sira",
+          "Sladkor v prahu po okusu"
+        ]
+      }
+    ],
+    "steps": [
+      "Pečico segrejemo na 180 °C.",
+      "Jajca in sladkor penasto zmiksamo. Vmešamo jabolčno kašo in naribano korenje.",
+      "V drugi posodi zmešamo suhe sestavine: moko, mlete oreščke, sodo bikarbono in cimet.",
+      "Nato dodamo še mokre sestavine in dobro premešamo.",
+      "Maso prelijemo v namaščen pekač in pečemo 40 minut.",
+      "Ko je biskvit ohlajen, ga premažemo z nadevom in shranimo v hladilnik."
+    ],
+    "notes": [
+      "Primerno za pekač 30 × 40 cm."
+    ]
+  },
+  {
+    "id": "skutne-kocke-z-limono-in-jagodami",
+    "slug": "skutne-kocke-z-limono-in-jagodami",
+    "title": "Skutne kocke z limono in jagodami",
+    "category": "Torte in pecivo",
+    "restMinutes": 300,
+    "ingredients": [
+      {
+        "name": "Podlaga",
+        "items": [
+          "180 g gladke moke",
+          "90 g masla",
+          "80 g mletih mandljev",
+          "Sladkor v prahu po okusu"
+        ]
+      },
+      {
+        "name": "Krema",
+        "items": [
+          "500 g nepasirane skute",
+          "250 ml sladke smetane",
+          "1 zavitek želatine",
+          "150 g sladkorja v prahu",
+          "Sok in naribana lupina 2 limon"
+        ]
+      },
+      {
+        "name": "Na vrhu",
+        "items": [
+          "400 g zamrznjenih jagod",
+          "Sladkor",
+          "1 zavitek želatine"
+        ]
+      }
+    ],
+    "steps": [
+      "Moko prepražimo na zmernem ognju. Dodamo mandlje, sladkor po okusu in nazadnje maslo.",
+      "Premešamo, da se nekoliko sprime. Položimo na dno namaščenega pekača in stiskamo.",
+      "Za kremo zmešamo sestavine in nazadnje dodamo želatino, raztopljeno v 100 ml sladke smetane. Po želji vmešamo še koščke sadja.",
+      "Za vrh segrevamo jagode in jih potlačimo s paličnim mešalnikom. Vmešamo želatino in počakamo, da se stopi.",
+      "Maso odstavimo z ognja in pustimo, da se nekoliko ohladi. Nazadnje jo polijemo čez skutno kremo.",
+      "Postavimo v hladilnik vsaj za 5 ur, najbolje čez noč. Narežemo na majhne kocke."
+    ],
+    "notes": [
+      "Primerno za tortni pekač 26 cm ali pekač 30 × 40 cm."
+    ],
+    "reviewNotes": [
+      "Ni povsem jasno, ali je 100 ml smetane za želatino del predvidenih 250 ml."
+    ]
+  },
+  {
+    "id": "marry-me-piscanec",
+    "slug": "marry-me-piscanec",
+    "title": "Marry me piščanec",
+    "category": "Glavne jedi",
+    "ingredients": [
+      {
+        "name": "Sestavine",
+        "items": [
+          "8 piščančjih filejev",
+          "100 g moke",
+          "Sol in mleti poper",
+          "3 žlice olja",
+          "3 žlice masla",
+          "3 stroki česna",
+          "1 žlica paradižnikove mezge",
+          "Ščep mletega čilija",
+          "Origano",
+          "Mleta rdeča paprika",
+          "400 ml vode z jušno kocko",
+          "Češnjev paradižnik",
+          "Bazilika",
+          "200 ml sladke smetane",
+          "Nariban sir",
+          "Testenine"
+        ]
+      }
+    ],
+    "steps": [
+      "V krožniku pripravimo moko, sol in poper ter v njej povaljamo fileje.",
+      "Segrejemo olje v večji ponvi in pokrito popečemo fileje (7 minut na vsaki strani). Proti koncu dodamo maslo.",
+      "Meso preložimo na krožnik. V ponev dodamo nasekljan česen in ga rahlo popražimo (1 minuto).",
+      "Dodamo še ostale začimbe (mezgo, čili, origano, papriko) in jušno osnovo. Postrgamo dno ponve.",
+      "Ko omaka zavre, ponovno dodamo meso in ga pokritega kuhamo na nižji temperaturi približno 15 minut.",
+      "Dodamo narezan paradižnik in svežo ali sušeno baziliko. Na kratko pokuhamo in nato dodamo še sir.",
+      "Primešamo skuhane testenine in postrežemo."
+    ],
+    "reviewNotes": [
+      "Količina mlete rdeče paprike je nejasna (videti je kot ½ žličke).",
+      "Sladka smetana je navedena med sestavinami, vendar trenutek dodajanja v postopku ni naveden."
+    ]
+  },
+  {
+    "id": "pijana-nevesta",
+    "slug": "pijana-nevesta",
+    "title": "Pijana nevesta",
+    "category": "Torte in pecivo",
+    "ingredients": [
+      {
+        "name": "Biskvit",
+        "items": [
+          "3 jajca",
+          "9 žlic sladkorja",
+          "9 žlic olja",
+          "9 žlic mleka",
+          "9 žlic moke",
+          "1 pecilni prašek",
+          "1 vanilijev sladkor",
+          "4 žlice kakava"
+        ]
+      },
+      {
+        "name": "Preliv",
+        "items": [
+          "1,7 dl mleka",
+          "3 žlice sladkorja",
+          "2 žlici ruma"
+        ]
+      },
+      {
+        "name": "Drugo",
+        "items": [
+          "2 pudinga (700 ml mleka)",
+          "Banane",
+          "Smetana za stepanje",
+          "Sadje ali mrvice za okras"
+        ]
+      }
+    ],
+    "steps": [
+      "Sestavine za biskvit zmešamo in pečemo 12–15 minut na 180 °C.",
+      "Na ohlajen biskvit polivamo preliv in narežemo banane.",
+      "Skuhamo puding in ga prelijemo po biskvitu.",
+      "Postavimo v hladilnik, da se strdi.",
+      "Nazadnje premažemo s stepeno smetano (bolj rahlo) in okrasimo s sadjem ali mrvicami."
+    ],
+    "notes": [
+      "Peka: 12–15 minut pri 180 °C."
+    ],
+    "reviewNotes": [
+      "Okus pudinga in količina banan ter smetane niso navedeni."
+    ]
+  },
+  {
+    "id": "browniji",
+    "slug": "browniji",
+    "title": "Browniji",
+    "category": "Torte in pecivo",
+    "cookMinutes": 30,
+    "ingredients": [
+      {
+        "name": "Biskvit",
+        "items": [
+          "145 g masla",
+          "100 g belega sladkorja",
+          "120 g rjavega sladkorja",
+          "2 jajci",
+          "45 g kakava v prahu",
+          "60 g temne čokolade",
+          "125 g moke",
+          "1 vanilijev sladkor",
+          "Ščep soli",
+          "¼ žličke pecilnega praška",
+          "¼ žličke sode"
+        ]
+      },
+      {
+        "name": "Drugo",
+        "items": [
+          "Čokoladni koščki",
+          "Zamrznjene maline"
+        ]
+      }
+    ],
+    "steps": [
+      "V posodi zmešamo jajci, beli in rjavi sladkor.",
+      "Stopimo maslo in temno čokolado (posebej) ter ju dodamo jajčni zmesi.",
+      "V drugi posodi zmešamo suhe sestavine: moko, kakav v prahu, vanilijev sladkor, sol, pecilni prašek in sodo.",
+      "Suhe in mokre sestavine združimo ter maso vlijemo v namaščen pekač.",
+      "Dodamo maline in koščke čokolade. Pečemo 30 minut na 180 °C."
+    ]
+  },
+  {
+    "id": "rahlo-pecivo",
+    "slug": "rahlo-pecivo",
+    "title": "Rahlo pecivo",
+    "category": "Torte in pecivo",
+    "cookMinutes": 40,
+    "ingredients": [
+      {
+        "name": "Biskvit",
+        "items": [
+          "1 jogurtov lonček gresa",
+          "1 lonček mletih orehov",
+          "1 lonček mleka",
+          "½ lončka olja",
+          "1 lonček sladkorja",
+          "3 žlice moke",
+          "Vanilijev sladkor",
+          "Pecilni prašek",
+          "2 jajci",
+          "2 jabolki"
+        ]
+      },
+      {
+        "name": "Preliv",
+        "items": [
+          "Marmelada",
+          "Čokolada + maslo"
+        ]
+      }
+    ],
+    "steps": [
+      "Zmešaj sestavine in na koncu vmešaj še naribani jabolki.",
+      "Peči 40 minut na 180 °C.",
+      "Ko se biskvit ohladi, ga premaži z marmelado in polij s čokoladnim prelivom."
+    ]
+  },
+  {
+    "id": "visnjevo-pecivo",
+    "slug": "visnjevo-pecivo",
+    "title": "Višnjevo pecivo",
+    "category": "Torte in pecivo",
+    "cookMinutes": 30,
+    "ingredients": [
+      {
+        "name": "Sestavine",
+        "items": [
+          "300 g izkoščičenih višenj",
+          "4 jajca",
+          "8 žlic sladkorja",
+          "16 žlic jogurta",
+          "16 žlic moke",
+          "14 žlic olja",
+          "1 pecilni prašek",
+          "Sladkor v prahu"
+        ]
+      }
+    ],
+    "steps": [
+      "Segrej pečico na 200 °C.",
+      "V skledi stepi jajca s sladkorjem.",
+      "Masi dodaj jogurt in olje. Pripravi moko in pecilni prašek ter jima dodaj jajčno zmes.",
+      "Maso najprej peči 10 minut, nato vzemi iz pečice in po njej razporedi višnje.",
+      "Peči še 20 minut.",
+      "Ko se ohladi, posipaj s sladkorjem v prahu."
+    ]
+  },
+  {
+    "id": "limonini-razpokancki",
+    "slug": "limonini-razpokancki",
+    "title": "Limonini razpokančki",
+    "category": "Piškoti",
+    "cookMinutes": 10,
+    "restMinutes": 180,
+    "yield": "1 pekač",
+    "ingredients": [
+      {
+        "name": "Sestavine",
+        "items": [
+          "270 g moke",
+          "1 pecilni prašek",
+          "Malo soli",
+          "100 g masla",
+          "125 g sladkorja",
+          "1 večje jajce",
+          "1 rumenjak",
+          "Sok ½ limone",
+          "Malo limonine lupine",
+          "1 vanilijev sladkor",
+          "Sladkor v prahu"
+        ]
+      }
+    ],
+    "steps": [
+      "V posodi zmešamo moko, pecilni prašek in sol.",
+      "V drugi posodi zmešamo maslo, sladkor in limonin sok. Primešamo jajce, rumenjak, lupino in vanilijev sladkor.",
+      "Maso pustimo vsaj 3 ure pokrito na hladnem.",
+      "Pečico segrejemo na 180 °C.",
+      "Oblikujemo kroglice in jih povaljamo v sladkorju v prahu.",
+      "Pečemo 10 minut."
+    ]
+  },
+  {
+    "id": "mafini-s-pomaranco-in-cokolado",
+    "slug": "mafini-s-pomaranco-in-cokolado",
+    "title": "Mafini s pomarančo in čokolado",
+    "category": "Mafini",
+    "cookMinutes": 20,
+    "yield": "12 mafinov",
+    "ingredients": [
+      {
+        "name": "Sestavine",
+        "items": [
+          "250 g moke",
+          "120 g sladkorja",
+          "1 pecilni prašek",
+          "2 pomaranči (125 ml soka)",
+          "Ščepec soli",
+          "1 dl mleka",
+          "2 žlici marmelade (pomaranča ali marelica)",
+          "1 jajce",
+          "100 g čokoladnih koščkov"
+        ]
+      }
+    ],
+    "steps": [
+      "Moko, sladkor, pecilni prašek in sol zmešamo.",
+      "Nastrgamo pomarančo in iztisnemo sok.",
+      "Soku dodamo mleko, marmelado, jajce in pomarančno lupino.",
+      "Zmes dodamo k moki in nazadnje vmešamo še čokoladne koščke.",
+      "Pečemo 20 minut na 200 °C."
+    ]
+  },
+  {
+    "id": "jabolcna-pita",
+    "slug": "jabolcna-pita",
+    "title": "Jabolčna pita",
+    "category": "Pite",
+    "restMinutes": 60,
+    "ingredients": [
+      {
+        "name": "Testo",
+        "items": [
+          "350 g moke",
+          "½ pecilnega praška",
+          "1 vanilijev sladkor",
+          "120 g sladkorja v prahu",
+          "150 g margarine",
+          "2 rumenjaka",
+          "4 žlice kisle smetane"
+        ]
+      },
+      {
+        "name": "Nadev",
+        "items": [
+          "Jabolka",
+          "80 g sladkorja",
+          "Drobtine ali koruzni zdrob v prahu",
+          "Cimet"
+        ]
+      }
+    ],
+    "steps": [
+      "Zamesimo testo in ga pustimo na hladnem vsaj 1 uro. Pripravimo nadev.",
+      "Testo razdelimo na 2 dela. Prvega položimo na pekač in najprej pečemo 5 minut na 200 °C.",
+      "Vzamemo ga iz pečice in obložimo z nadevom. Drugi del testa razvaljamo in izrežemo trakce, ki jih polagamo na pito.",
+      "Pečemo še 35–40 minut na 200 °C.",
+      "Ohlajeno posujemo s sladkorjem v prahu."
+    ],
+    "notes": [
+      "Peka: 5 minut + 35–40 minut pri 200 °C."
+    ],
+    "reviewNotes": [
+      "Količina jabolk ni navedena.",
+      "Besedilo 'drobtine/koruzni zdrob v prahu' je prepisano iz zapisa."
+    ]
+  },
+  {
+    "id": "orehova-in-makova-potica",
+    "slug": "orehova-in-makova-potica",
+    "title": "Orehova in makova potica",
+    "category": "Kvašeno pecivo",
+    "ingredients": [
+      {
+        "name": "Testo za 1 potico",
+        "items": [
+          "800 g moke",
+          "½ žličke soli",
+          "4 rumenjaki",
+          "50 g sladkorja",
+          "1 žlica ruma",
+          "3 dl toplega mleka",
+          "50 g masla",
+          "35 g svežega kvasa (12 g suhega)",
+          "1 vanilijev sladkor",
+          "Limonina lupina"
+        ]
+      },
+      {
+        "name": "Orehov nadev",
+        "items": [
+          "400–600 g mletih orehov",
+          "150 g sladkorja",
+          "2 dl mleka",
+          "2 žlici ruma",
+          "½ žličke cimeta in ½ žličke kave",
+          "Sneg iz 3 beljakov"
+        ]
+      },
+      {
+        "name": "Makov nadev",
+        "items": [
+          "400–600 g maka",
+          "150 g sladkorja",
+          "2 jajci",
+          "2 dl kisle smetane",
+          "100 g drobtin",
+          "Vanilijev sladkor, cimet, rum po okusu"
+        ]
+      }
+    ],
+    "steps": [
+      "Kvas nadrobimo v 1,5 dl toplega mleka. Dodamo žlico moke, žličko sladkorja in pustimo 15 minut.",
+      "Moki dodamo maslo in sol ter premešamo. Nato dodamo še vanilijev sladkor, rum, limonino lupino, sladkor, rumenjake, kvasec in preostalo mleko.",
+      "Testo zgnetemo, pomokamo in pokritega pustimo na toplem 2 uri.",
+      "Zmešamo suhe sestavine izbranega nadeva in jim dodamo mokre.",
+      "Testo razvaljamo (0,5–1 cm debelo) in čim bolj enakomerno namažemo nadev. Zavijemo kot rolado.",
+      "Potico nastavimo v pekač in pustimo še 40–60 minut.",
+      "Premažemo jo z beljakom in prepikamo z vilicami.",
+      "V ogreti pečici na 180 °C (ventilacijska) pečemo 60–90 minut. Ohlajeno režemo."
+    ],
+    "notes": [
+      "Testo je za eno potico; v zvezku sta navedena dva različna nadeva.",
+      "Peka: 60–90 minut pri 180 °C (ventilacijska pečica)."
+    ],
+    "reviewNotes": [
+      "Premaz z beljakom je naveden v postopku, ni posebej naveden med sestavinami."
+    ]
+  },
+  {
+    "id": "testo-za-pico",
+    "slug": "testo-za-pico",
+    "title": "Testo za pico",
+    "category": "Testo in kruh",
+    "ingredients": [
+      {
+        "name": "Sestavine",
+        "items": [
+          "500 g moke",
+          "25 g svežega kvasa",
+          "1 žlička sladkorja",
+          "3 dl mlačne vode",
+          "2 žlici olivnega olja",
+          "Sol"
+        ]
+      }
+    ],
+    "steps": [
+      "V kozarec nadrobimo kvas, prilijemo 2 dl mlačne vode, dodamo sladkor in 1 žlico moke. Pustimo 10 minut.",
+      "V moki naredimo jamico, po strani posipamo sol. Prilijemo olje in kvasec.",
+      "Ob gnetenju dolivamo preostalo vodo.",
+      "Pustimo vzhajati na toplem vsaj eno uro.",
+      "Pico pečemo 20–25 minut na 200 °C."
+    ],
+    "notes": [
+      "Peka: 20–25 minut pri 200 °C."
+    ],
+    "reviewNotes": [
+      "Količina soli ni navedena."
+    ]
+  },
+  {
+    "id": "slivova-pita",
+    "slug": "slivova-pita",
+    "title": "Slivova pita",
+    "category": "Pite",
+    "cookMinutes": 45,
+    "restMinutes": 60,
+    "ingredients": [
+      {
+        "name": "Krhko testo",
+        "items": [
+          "500 g moke",
+          "300 g masla",
+          "2 rumenjaka",
+          "120 g sladkorja v prahu",
+          "Naribana limonina lupina"
+        ]
+      },
+      {
+        "name": "Nadev",
+        "items": [
+          "800 g izkoščičenih sliv",
+          "2 žlici koruznega škroba",
+          "100 g sladkorja",
+          "Ščepec cimeta",
+          "Ščepec soli",
+          "Sok ene limone"
+        ]
+      }
+    ],
+    "steps": [
+      "Moki in sladkorju dodamo hladno maslo. Dodamo še ostale sestavine za testo.",
+      "Pokrito testo (s folijo) postavimo v hladilnik vsaj za 1 uro.",
+      "Ko je testo dobro ohlajeno, ga razdelimo na 2 dela. Enega razvaljamo in ga položimo v namaščen pekač.",
+      "Sestavine za nadev zmešamo in obložimo testo.",
+      "Iz drugega dela testa naredimo trakce in jih položimo na pito.",
+      "Pečico segrejemo na 200 °C in pečemo približno 45 minut."
+    ]
+  },
+  {
+    "id": "borovnicevi-mafini",
+    "slug": "borovnicevi-mafini",
+    "title": "Borovničevi mafini",
+    "category": "Mafini",
+    "ingredients": [
+      {
+        "name": "Sestavine",
+        "items": [
+          "1 lonček navadnega jogurta (180 g)",
+          "2 lončka moke",
+          "3 jajca",
+          "1 lonček sladkorja",
+          "1 vanilijev sladkor",
+          "½ lončka stopljenega masla ali kokosovega olja",
+          "1 pecilni prašek",
+          "Ščepec soli",
+          "Zamrznjene ali sveže borovnice",
+          "Limonina lupina"
+        ]
+      }
+    ],
+    "steps": [
+      "Penasto umešamo jajca s sladkorjem in vanilijevim sladkorjem.",
+      "Dodamo jogurt, maslo (ali kokosovo olje), moko s pecilnim praškom, sol in limonino lupino.",
+      "Nazadnje masi dodamo še borovnice.",
+      "Papirčke napolnimo z maso in jih pečemo v prej segreti pečici (na 180 °C) približno 15–20 minut."
+    ],
+    "notes": [
+      "Dvojna masa je za 3 pekače.",
+      "Peka: 15–20 minut pri 180 °C."
+    ],
+    "reviewNotes": [
+      "Količina borovnic ni navedena."
+    ]
+  },
+  {
+    "id": "kvaseni-rogljicki-z-marmelado",
+    "slug": "kvaseni-rogljicki-z-marmelado",
+    "title": "Kvašeni rogljički z marmelado",
+    "category": "Kvašeno pecivo",
+    "cookMinutes": 20,
+    "ingredients": [
+      {
+        "name": "Za kvasec",
+        "items": [
+          "40 g svežega kvasa",
+          "14 žlic mleka",
+          "2 žlički sladkorja"
+        ]
+      },
+      {
+        "name": "Testo",
+        "items": [
+          "1 kg gladke moke",
+          "4 žlice sladkorja",
+          "Ščepec soli",
+          "120 g masla",
+          "4–6 dl mleka",
+          "Marmelada"
+        ]
+      }
+    ],
+    "steps": [
+      "Pripravimo kvasec z mlačnim mlekom. Pustimo stati 10 minut.",
+      "V veliko skledo damo moko in naredimo jamico. V jamico damo sladkor, stopljeno maslo in kvasec, sol pa ob strani, da se ne stika s kvasom.",
+      "Vse zgnetemo in postopoma dodajamo mleko. Pokrijemo in pustimo stati 1 uro.",
+      "Testo razdelimo na 4 dele in še malo pustimo.",
+      "Razvaljamo in razdelimo na trikotnike. Marmelado dajamo na širši del, dobro zatisnemo in zamotamo.",
+      "Premažemo z mlekom, pokrijemo in vzhajamo še 20–30 minut.",
+      "Pečemo 20 minut na 180 °C in vroče pokrijemo."
+    ],
+    "notes": [
+      "Krog testa razdelimo na 8 trikotnikov, marmelado damo blizu širšega roba in zvijemo."
+    ],
+    "reviewNotes": [
+      "Količina mleka za premaz ni navedena."
+    ]
+  },
+  {
+    "id": "sirove-strucke",
+    "slug": "sirove-strucke",
+    "title": "Sirove štručke",
+    "category": "Slano pecivo",
+    "cookMinutes": 20,
+    "yield": "8–10 štručk",
+    "ingredients": [
+      {
+        "name": "Testo",
+        "items": [
+          "500 g gladke moke",
+          "20 g kvasa",
+          "150 ml toplega mleka",
+          "100 ml svetlega piva",
+          "1 žlička soli",
+          "1 žlička sladkorja",
+          "2 rumenjaka",
+          "100 g grškega jogurta",
+          "20 g masla"
+        ]
+      },
+      {
+        "name": "Premaz in posip",
+        "items": [
+          "1 jajce",
+          "1 žlica mleka",
+          "200 g naribanega sira"
+        ]
+      }
+    ],
+    "steps": [
+      "V moko naredimo jamico in vanjo nadrobimo kvas. Dodamo sladkor in polovico toplega mleka ter pustimo vzhajati (10 minut).",
+      "V drugi skledi zmešamo rumenjaka, sol, stopljeno maslo in preostalo mleko.",
+      "Ko kvasec začne delovati, premešamo mokino zmes in postopoma dodajamo jogurt, rumenjakovo zmes in pivo.",
+      "Gnetemo tako dolgo, da je testo gladko in mehko, vendar še nekoliko lepljivo.",
+      "Testo pomokamo in pustimo vzhajati.",
+      "Pekač obložimo s papirjem in gor polagamo oblikovane štručke. Pečico segrejemo na 180 °C in jih še malo pustimo vzhajati.",
+      "Vzhajane štručke premažemo s premazom. Po sredini zarežemo in zapolnimo z naribanim sirom.",
+      "Pečemo 20 minut. Zadnjih 5 minut povišamo temperaturo za bolj pečen sir. Pečene pokrijemo."
+    ],
+    "reviewNotes": [
+      "Končna zvišana temperatura in natančna časa vzhajanja nista navedena."
+    ]
+  }
+]
