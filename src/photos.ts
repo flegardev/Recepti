@@ -192,6 +192,47 @@ function settings() {
   login();
 }
 const auth = () => import("./auth");
+const pending = "nana-auth-code-verifier";
+const isCode = (s: string) =>
+  /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(s);
+let checking = false;
+function signedIn(
+  status: { email: string; denied?: boolean },
+  announce = false,
+) {
+  account = status.email;
+  display();
+  if (status.denied || announce) {
+    settings();
+    login(
+      status.denied
+        ? "Ta račun nima dovoljenja za urejanje fotografij."
+        : "Prijava je uspela. Prijava bo ostala shranjena v tej aplikaciji.",
+    );
+  } else if (get("account")) login();
+  if (account) retryCleanup();
+}
+// Safari and an installed web app have separate storage. Only the app that
+// started this sign-in has the PKCE verifier to redeem the single-use code.
+function handoff(code: string) {
+  modal(
+    "Dokončaj prijavo",
+    `<p>Če si prijavo začela v aplikaciji z začetnega zaslona, kopiraj kodo in se vrni v aplikacijo. V nastavitvah jo prilepi v polje »Koda za prijavo«.</p><p>Koda velja le kratek čas. Ne deli je z nikomer.</p><button id="copy-code" class="primary">Kopiraj kodo</button><p role="status"></p>`,
+  );
+  const button = get("copy-code");
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      button.textContent = "Kopirano · vrni se v aplikacijo";
+    } catch {
+      const input = document.createElement("input");
+      input.readOnly = true;
+      input.value = code;
+      button.after(input);
+      input.select();
+    }
+  };
+}
 function login(note = "") {
   const section = get("account");
   if (!section) return;
@@ -199,7 +240,7 @@ function login(note = "") {
     "<h3>Upravljanje fotografij</h3>" +
     (account
       ? '<p id="email"></p><button id="logout">Odjava</button>'
-      : `<form><input type="email" placeholder="E-poštni naslov" required autocomplete="email" aria-label="E-poštni naslov"><button class="primary">Prijava po e-pošti</button></form><button id="google">Prijava z Googlom</button>`) +
+      : `<form id="email-form"><input type="email" placeholder="E-poštni naslov" required autocomplete="email" aria-label="E-poštni naslov"><button class="primary">Prijava po e-pošti</button></form><button id="google">Prijava z Googlom</button>`) +
     '<p role="status"></p>';
   const status = section.querySelector("p[role]")!;
   status.textContent = navigator.onLine ? note : offline;
@@ -218,6 +259,37 @@ function login(note = "") {
     };
     return;
   }
+  if (checking && !note) {
+    status.textContent = "Preverjam prijavo …";
+  }
+  if (localStorage.getItem(pending)) {
+    const form = document.createElement("form");
+    form.innerHTML =
+      '<input id="login-code" required aria-label="Koda za prijavo" placeholder="Koda za prijavo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="primary">Dokončaj prijavo</button>';
+    section.querySelector("h3")!.after(form);
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      if (checking || !navigator.onLine) {
+        status.textContent = offline;
+        return;
+      }
+      const code = form.querySelector("input")!.value.trim();
+      if (!isCode(code)) {
+        status.textContent = "Prilepi celotno kodo iz Safarija.";
+        return;
+      }
+      checking = true;
+      status.textContent = "Preverjam prijavo …";
+      try {
+        const result = await (await auth()).finish(code);
+        checking = false;
+        signedIn(result, true);
+      } catch {
+        checking = false;
+        login("Koda ni veljavna ali je potekla. Začni novo prijavo.");
+      }
+    };
+  }
   async function start(email?: string) {
     if (!navigator.onLine) {
       status.textContent = offline;
@@ -227,16 +299,21 @@ function login(note = "") {
     try {
       await (await auth()).signin(email);
       if (email)
-        status.textContent =
-          "Če je naslov odobren, odpri povezavo v e-pošti. Če sporočila ni, uporabi prijavo z Googlom.";
+        login(
+          "Če je naslov odobren, odpri povezavo v e-pošti. Če sporočila ni, uporabi prijavo z Googlom.",
+        );
     } catch {
       status.textContent =
         "Prijava ni uspela. Poskusi s potrjenim računom Google.";
     }
   }
-  section.querySelector("form")!.onsubmit = (e) => {
+  get("email-form").onsubmit = (e) => {
     e.preventDefault();
-    start(section.querySelector("input")!.value.trim());
+    start(
+      section
+        .querySelector<HTMLInputElement>("input[type=email]")!
+        .value.trim(),
+    );
   };
   get("google").onclick = () => start();
 }
@@ -274,32 +351,58 @@ export function setup(r: Recipe | undefined, open: Modal) {
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tint);
   tint();
   display();
-  const refresh = () => {
-    if (busy) return;
+  const query = new URLSearchParams(location.search);
+  let code = query.get("code");
+  const flow = query.get("sb_flow_id") || undefined;
+  if (code) {
+    history.replaceState(history.state, "", location.pathname);
+    if (!isCode(code)) code = null;
+    else if (
+      !localStorage.getItem(
+        flow ? "nana-auth-flow-" + flow + "-code-verifier" : pending,
+      )
+    ) {
+      handoff(code);
+      code = null;
+    }
+  }
+  const refresh = async () => {
+    if (busy || checking) return;
     sync();
     try {
-      if (
-        localStorage.getItem("nana-auth") ||
-        location.search.includes("code=") ||
-        location.hash.includes("access_token") ||
-        account
-      ) {
-        auth()
-          .then(async (a) => {
-            const status = await a.owner();
-            account = status.email;
-            display();
-            if (status.denied) {
-              settings();
-              login("Ta račun nima dovoljenja za urejanje fotografij.");
-            } else if (get("account")) login();
-            if (account) retryCleanup();
-          })
-          .catch(() => {});
+      if (!navigator.onLine) return;
+      if (!code && !localStorage.getItem("nana-auth") && !account) {
+        if (
+          panel.open &&
+          get("email-form") &&
+          localStorage.getItem(pending) &&
+          !get("login-code")
+        )
+          login();
+        return;
       }
-    } catch {}
+      checking = true;
+      const a = await auth();
+      const callback = code;
+      code = null;
+      const status = callback
+        ? await a.finish(callback, flow)
+        : await a.owner();
+      checking = false;
+      signedIn(status, !!callback);
+    } catch {
+      checking = false;
+      if (query.has("code") && !panel.open) settings();
+      if (get("account"))
+        login(
+          "Prijave ni bilo mogoče preveriti. Preveri povezavo in poskusi znova.",
+        );
+    }
   };
   addEventListener("pageshow", refresh);
+  addEventListener("storage", (e) => {
+    if (e.key === "nana-auth") refresh();
+  });
   addEventListener("online", refresh);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) refresh();
