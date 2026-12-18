@@ -1,3 +1,4 @@
+import { loadEnv } from "vite";
 import {
   readFileSync,
   writeFileSync,
@@ -69,7 +70,12 @@ for (const file of readdirSync("dist", {
   if (!path.endsWith(".html"))
     urls.push(path.slice(path.lastIndexOf("dist/") + 4));
 }
-const worker = readFileSync("src/sw.js", "utf8");
+const base = loadEnv("production", process.cwd()).VITE_SUPABASE_URL;
+const worker =
+  "const photoBase=" +
+  JSON.stringify(base ? base + "/storage/v1/object/public/nana-photos/" : "") +
+  ";\n" +
+  readFileSync("src/sw.js", "utf8");
 const version = hash.update(worker).digest("hex").slice(0, 16);
 writeFileSync(
   "dist/sw.js",

@@ -12,5 +12,8 @@
     "@fontsource-variable/playfair-display": "^5.3.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "@supabase/auth-js": "^2.120.1"
   }
 }

@@ -2,6 +2,7 @@ import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/playfair-display/wght-italic.css";
 import "./style.css";
+import { setup, cover } from "./photos";
 import data from "./data/recipes.json";
 
 type Recipe = (typeof data)[number];
@@ -10,7 +11,7 @@ const main = document.querySelector("main")!;
 const dialog = document.querySelector("dialog")!;
 const get = (id: string) => document.getElementById(id)!;
 const path = (r: Recipe) => "/recepti/" + r.slug;
-const image = (r: Recipe) => "/photos/" + r.slug + ".webp";
+const image = (r: Recipe) => cover(r.id, r.slug);
 const icon = (d: string) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const share = icon("M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2");
@@ -150,7 +151,7 @@ function collection() {
     grid.innerHTML = matches
       .map(
         ({ r }, i) => `<article>
-      <a href="${path(r)}"><div class="cover"><img ${i > 3 ? 'loading="lazy"' : ""} src="${image(r)}" alt=""></div>
+      <a href="${path(r)}"><div class="cover" data-recipe="${r.id}"><img ${i > 3 ? 'loading="lazy"' : ""} src="${image(r)}" alt=""></div>
       <div class="meta"><span>${escape(r.category)}</span>${info(r)[0] ? `<small>${clock}${escape(info(r)[0])}</small>` : ""}</div>
       <h2>${escape(r.title)}</h2></a>
       <button aria-label="Deli recept – ${escape(r.title)}">${share}</button>
@@ -184,7 +185,7 @@ function collection() {
 function detail(r: Recipe) {
   document.title = r.title + " · Nana's Recipes";
   main.innerHTML = `<div class="toolbar"><a href="/" id="back">${back} Vsi recepti</a><button class="primary" id="share">${share} Deli recept</button></div>
-    <section class="hero"><div class="cover"><img src="${image(r)}" alt=""></div>
+    <section class="hero"><div class="cover" data-recipe="${r.id}"><img src="${image(r)}" alt=""></div>
     <div><span>${escape(r.category)}</span><h1>${escape(r.title)}</h1>
     ${info(r)
       .map((s) => `<p>${escape(s)}</p>`)
@@ -217,6 +218,7 @@ const recipe = data.find(
 );
 if (recipe) detail(recipe);
 else collection();
+setup(recipe, modal);
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   navigator.serviceWorker
     .register("/sw.js")

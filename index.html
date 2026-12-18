@@ -7,6 +7,28 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="theme-color" content="#fffaf5" />
+    <script>
+      const root = document.documentElement.dataset;
+      try {
+        root.mode = localStorage.getItem("mode") || "light";
+        root.palette = localStorage.getItem("palette") || "rose";
+      } catch {
+        root.mode = "light";
+        root.palette = "rose";
+      }
+      const device = matchMedia("(prefers-color-scheme: dark)");
+      function appearance() {
+        root.theme =
+          root.mode === "system"
+            ? device.matches
+              ? "dark"
+              : "light"
+            : root.mode;
+      }
+      appearance();
+      device.addEventListener("change", appearance);
+      window.addEventListener("appearance", appearance);
+    </script>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icon-180.png" />
     <link rel="icon" href="/book.svg" />
@@ -19,12 +41,21 @@
           ><img src="/book.svg" width="46" height="46" alt="" />Nana’s
           <i>Recipes</i></a
         >
-        <button id="install">
-          <svg viewBox="0 0 24 24">
-            <rect x="5" y="2" width="14" height="20" rx="3" />
-            <path d="M10 18h4" /></svg
-          >Na začetni zaslon
-        </button>
+        <div class="tools">
+          <button id="install" aria-label="Na začetni zaslon">
+            <svg viewBox="0 0 24 24">
+              <rect x="5" y="2" width="14" height="20" rx="3" />
+              <path d="M10 18h4" /></svg
+            ><span>Na začetni zaslon</span>
+          </button>
+          <button id="settings" aria-label="Nastavitve">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 7h4m4 0h10M3 17h10m4 0h4" />
+              <circle cx="9" cy="7" r="2.5" />
+              <circle cx="15" cy="17" r="2.5" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
     <main class="wrap"></main>
