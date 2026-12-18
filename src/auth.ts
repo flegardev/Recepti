@@ -8,7 +8,7 @@ const client = new AuthClient({
   flowType: "pkce",
   persistSession: true,
   autoRefreshToken: true,
-  detectSessionInUrl: true,
+  detectSessionInUrl: false,
 });
 export async function signin(email?: string) {
   const redirectTo = location.origin + "/";
@@ -48,4 +48,13 @@ export async function owner() {
   if ((await res.json()) === true) return { email: session.user.email || "" };
   await logout();
   return { email: "", denied: true };
+}
+
+export async function finish(code: string, flowId?: string) {
+  const { error } = await client.exchangeCodeForSession(
+    code,
+    flowId ? { flowId } : undefined,
+  );
+  if (error) throw error;
+  return owner();
 }
