@@ -2,11 +2,17 @@
   box-sizing: border-box;
 }
 :root {
-  --ink: #402c29;
-  --rose: #a13d56;
-  --pink: #fae7e6;
-  --line: #eadbd4;
+  --accent: #a13d56;
+  --night: #ffa9bb;
   --paper: #fffaf5;
+  --deep: #21191c;
+  --ink: #402c29;
+  --surface: color-mix(in srgb, var(--paper) 25%, white);
+  --line: color-mix(in srgb, var(--ink) 15%, var(--paper));
+  --tint: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  --muted: color-mix(in srgb, var(--ink) 76%, var(--paper));
+  --on-accent: white;
+  color-scheme: light;
   --serif: "Playfair Display Variable", Georgia, serif;
   color: var(--ink);
   background: var(--paper);
@@ -75,7 +81,7 @@ button {
   padding: 0 18px;
 }
 :focus-visible {
-  outline: 3px solid var(--rose);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 svg {
@@ -105,7 +111,7 @@ i,
 .hero span,
 h3,
 #status {
-  color: var(--rose);
+  color: var(--accent);
 }
 #install {
   padding: 0 4px;
@@ -132,7 +138,7 @@ h2 {
   margin: auto;
 }
 .intro h1 svg {
-  color: #cb7381;
+  color: var(--accent);
   position: absolute;
   left: 101%;
   top: -2%;
@@ -143,20 +149,20 @@ h2 {
 }
 .intro label {
   margin: 30px auto 0;
-  background: white;
+  background: var(--surface);
   max-width: 560px;
   height: 54px;
-  border: 1px solid #e8d4cd;
+  border: 1px solid var(--line);
   box-shadow: 0 4px 15px #8e3c3010;
   border-radius: 32px;
   display: flex;
   align-items: center;
-  color: #935867;
+  color: var(--accent);
   padding: 0 19px;
   gap: 12px;
 }
 .intro label:focus-within {
-  border-color: var(--rose);
+  border-color: var(--accent);
 }
 input[type="search"] {
   border: 0;
@@ -167,7 +173,7 @@ input[type="search"] {
   color: var(--ink);
 }
 input::placeholder {
-  color: #816d68;
+  color: var(--muted);
 }
 nav {
   display: flex;
@@ -182,7 +188,7 @@ nav::-webkit-scrollbar {
 nav button {
   white-space: nowrap;
   flex: auto;
-  background: #fffdf9;
+  background: var(--surface);
   border: 1px solid var(--line);
   font-size: 14px;
   font-weight: 550;
@@ -190,9 +196,9 @@ nav button {
 }
 .primary,
 nav [aria-pressed="true"] {
-  background: var(--rose);
-  color: white;
-  border-color: var(--rose);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .grid {
   display: grid;
@@ -215,7 +221,7 @@ article a {
   display: block;
 }
 .cover {
-  background: #f9eae5 url(/book.svg) center/20% no-repeat;
+  background: var(--tint) url(/book.svg) center/20% no-repeat;
   aspect-ratio: 1.32;
   border-radius: 19px;
   overflow: hidden;
@@ -233,8 +239,8 @@ article button,
   right: 11px;
   top: 11px;
   width: 44px;
-  background: #fffaf5f5;
-  color: var(--rose);
+  background: var(--paper);
+  color: var(--accent);
   box-shadow: 0 2px 6px #402c291f;
 }
 .meta {
@@ -254,7 +260,7 @@ small {
   align-items: center;
   gap: 5px;
   font-size: 12px;
-  color: #745b55;
+  color: var(--muted);
 }
 small svg {
   width: 15px;
@@ -270,7 +276,7 @@ h2 {
   padding: 22px 0;
 }
 .hero {
-  background: #f9e9e5;
+  background: var(--tint);
   border-radius: 24px;
   overflow: hidden;
   display: grid;
@@ -319,7 +325,7 @@ h3 {
   border-bottom: 1px solid var(--line);
 }
 input[type="checkbox"] {
-  accent-color: var(--rose);
+  accent-color: var(--accent);
   width: 20px;
   height: 20px;
   flex: none;
@@ -328,7 +334,7 @@ input[type="checkbox"] {
 }
 :checked + span {
   text-decoration: line-through;
-  color: #80665f;
+  color: var(--muted);
 }
 ol {
   list-style: none;
@@ -344,18 +350,18 @@ li:before {
   content: counter(step);
   position: absolute;
   left: 0;
-  background: var(--pink);
+  background: var(--tint);
   border-radius: 50%;
   width: 36px;
   text-align: center;
   line-height: 36px;
-  color: var(--rose);
+  color: var(--accent);
   font-weight: 650;
 }
 aside {
   padding: 22px;
   border-radius: 18px;
-  background: var(--pink);
+  background: var(--tint);
 }
 aside h3 {
   margin-top: 0;
@@ -380,9 +386,9 @@ dialog p {
 }
 dialog p svg {
   vertical-align: text-bottom;
-  color: var(--rose);
+  color: var(--accent);
 }
-dialog button:not(#close) {
+dialog > button:not(#close) {
   width: 100%;
   margin-top: 10px;
   min-height: 50px;
@@ -402,13 +408,13 @@ textarea {
     transform: scale(1.035);
   }
   article a:hover {
-    color: var(--rose);
+    color: var(--accent);
   }
   button:hover:not(.primary, [aria-pressed="true"]) {
-    background: var(--pink);
+    background: var(--tint);
   }
   .primary:hover {
-    background: #862940;
+    background: color-mix(in srgb, var(--accent) 85%, var(--ink));
   }
 }
 @media (max-width: 1050px) {
@@ -466,7 +472,7 @@ textarea {
   article button {
     right: 5px;
     top: 5px;
-    background: radial-gradient(circle, #fffaf5 59%, transparent 62%);
+    background: radial-gradient(circle, var(--paper) 59%, transparent 62%);
     box-shadow: none;
   }
   article button svg {

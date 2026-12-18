@@ -22,6 +22,27 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   const url = new URL(req.url);
+  if (
+    req.method === "GET" &&
+    req.destination === "image" &&
+    photoBase &&
+    req.url.startsWith(photoBase)
+  ) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open("nana-public-photos");
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        const response = await fetch(req.url, {
+          mode: "cors",
+          credentials: "omit",
+        });
+        if (response.ok) await cache.put(req, response.clone()).catch(() => {});
+        return response;
+      })(),
+    );
+    return;
+  }
   if (req.method !== "GET" || url.origin !== location.origin) return;
   const path = url.pathname.replace(/\/$/, "") || "/";
   if (req.mode === "navigate") {
